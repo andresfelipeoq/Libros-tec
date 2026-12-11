@@ -1,5 +1,7 @@
 # Libros Tec
 
+https://andresfelipeoq.github.io/Libros-tec/
+
 Sitio web de catálogo y presentación de **Libros Tec**: manuales integrales de ingeniería y marketing digital, y la novela *Nueva Nación VI: Crónica de un gobierno improbable*, del autor Andrés Felipe Osorio Quintero.
 
 La página fue creada con **HTML5, CSS3 y JavaScript** puro, sin frameworks ni librerías externas. Es responsive y utiliza una paleta de fondo blanco con azules cielo.
@@ -92,16 +94,7 @@ Otros recursos: atributos `data-*`, atributos ARIA (`aria-label`, `aria-expanded
 - Portada y contraportada giratorias de la novela y selector de principios
 - Acordeón de preguntas frecuentes
 
-## Ejecución
 
-1. Clonar o descargar el repositorio.
-2. Abrir `index.html` en un navegador o servirlo con cualquier servidor estático.
-
-No requiere instalación de dependencias.
-
-## Autor
-
-**Andrés Felipe Osorio Quintero**, ingeniero de software, docente y escritor.
 
 - SODEVWEB: https://andresfelipeoq.github.io/sodevweb/
 - Portafolio de cursos: https://andresfelipeoq.github.io/Portafolio-de-Cursos/
