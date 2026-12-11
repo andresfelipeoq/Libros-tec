@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Libros Tec | Libros y manuales de tecnología e ingeniería</title>
+  <meta name="description" content="Libros Tec: manuales integrales de ingeniería de software, frontend, backend, datos, marketing digital y la novela Nueva Nación VI.">
+  <link rel="icon" href="img/logo.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+
+  <header class="nav" id="nav">
+    <a href="#inicio" class="brand"><span class="logo-mark"></span><span>Libros <b>Tec</b></span></a>
+    <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="menu" id="menu">
+      <a href="#catalogo">Catálogo</a>
+      <a href="#laboratorio">Laboratorio</a>
+      <a href="#novela">Novela</a>
+      <a href="#comprar">Cómo comprar</a>
+      <a href="#faq">Preguntas</a>
+      <a href="#autor">Autor</a>
+      <a href="https://www.instagram.com/libros_tec?utm_source=qr&knvt=MWJrcWlscndvYXQ4Zg==" target="_blank" rel="noopener" class="btn btn-sm">Instagram</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="blob b1"></div><div class="blob b2"></div>
+      <div class="hero-text reveal">
+        <span class="chip">Biblioteca digital y física</span>
+        <h1>Aprende tecnología con <span class="grad">libros hechos para entender</span></h1>
+        <p>Manuales integrales de ingeniería y marketing digital, y una novela de ficción política que te invita a pensar cómo se construye una nación. Disponibles en Amazon y Hotmart.</p>
+        <div class="cta">
+          <a href="#catalogo" class="btn">Ver catálogo</a>
+          <a href="#laboratorio" class="btn btn-ghost">Probar el laboratorio</a>
+        </div>
+        <div class="stats">
+          <div><b data-count="6">0</b><span>Libros</span></div>
+          <div><b data-count="5">0</b><span>Manuales</span></div>
+          <div><b data-count="2">0</b><span>Plataformas</span></div>
+          <div><b data-count="3">0</b><span>Formatos de la novela</span></div>
+        </div>
+      </div>
+      <div class="hero-covers reveal" id="heroCovers">
+        <img src="img/software.png" alt="Portada Manual Integral de Ingeniería de Software" class="hc c1">
+        <img src="img/nn-portada.jpg" alt="Portada Nueva Nación VI" class="hc c2">
+        <img src="img/datos.png" alt="Portada Manual Integral de Ingeniería de Datos" class="hc c3">
+      </div>
+    </section>
+
+    <section class="section" id="catalogo">
+      <div class="head reveal">
+        <span class="chip">Catálogo</span>
+        <h2>Todos los libros de Libros Tec</h2>
+        <p>Filtra por categoría, busca por tema o abre cada libro para ver su descripción completa, qué aprenderás y dónde comprarlo.</p>
+      </div>
+      <div class="toolbar reveal">
+        <div class="tabs" id="filters">
+          <button class="tab active" data-f="todos">Todos</button>
+          <button class="tab" data-f="novela">Novela</button>
+          <button class="tab" data-f="manual">Manuales</button>
+        </div>
+        <input type="search" id="search" placeholder="Buscar: frontend, datos, marketing..." aria-label="Buscar libros">
+      </div>
+      <div class="grid" id="bookGrid"></div>
+      <p class="empty" id="empty" hidden>No se encontraron libros con esa búsqueda.</p>
+    </section>
+
+    <section class="section alt" id="laboratorio">
+      <div class="head reveal">
+        <span class="chip">Laboratorio interactivo</span>
+        <h2>Practica los temas de cada manual</h2>
+        <p>Cada manual tiene una demostración que puedes manipular aquí mismo. Son versiones reducidas de los conceptos que se desarrollan a fondo en los libros.</p>
+      </div>
+      <div class="tabs lab-tabs reveal" id="labTabs">
+        <button class="tab active" data-p="p-soft">Ingeniería de Software</button>
+        <button class="tab" data-p="p-front">Frontend</button>
+        <button class="tab" data-p="p-back">Backend</button>
+        <button class="tab" data-p="p-data">Datos</button>
+        <button class="tab" data-p="p-mkt">Marketing Digital</button>
+      </div>
+
+      <div class="panel active card" id="p-soft">
+        <h3>Ciclo de vida del software</h3>
+        <p>Todo producto de software atraviesa etapas. Haz clic en cada una para entender qué se hace, qué se entrega y un ejemplo real. Ignorar una etapa es la causa más común de proyectos que se retrasan o fracasan.</p>
+        <div class="steps" id="sdlcSteps"></div>
+        <div class="detail" id="sdlcDetail"></div>
+        <div class="bar"><i id="sdlcBar"></i></div>
+      </div>
+
+      <div class="panel card" id="p-front">
+        <h3>Taller de CSS en vivo</h3>
+        <p>El frontend es la parte visible de una aplicación. Mueve los controles y observa cómo cambia el elemento y el código CSS que lo genera.</p>
+        <div class="split">
+          <div class="controls">
+            <label>Radio de borde: <b id="vRadius">24</b>px<input type="range" id="inRadius" min="0" max="80" value="24"></label>
+            <label>Relleno interno: <b id="vPad">28</b>px<input type="range" id="inPad" min="8" max="60" value="28"></label>
+            <label>Tono de color: <b id="vHue">200</b> grados<input type="range" id="inHue" min="0" max="360" value="200"></label>
+            <label>Sombra: <b id="vShadow">30</b>px<input type="range" id="inShadow" min="0" max="80" value="30"></label>
+            <label>Texto del botón<input type="text" id="inText" value="Comprar libro" maxlength="22"></label>
+          </div>
+          <div class="preview"><div class="demo-box" id="demoBox"><h4>Tarjeta de ejemplo</h4><span class="demo-btn" id="demoBtn">Comprar libro</span></div></div>
+        </div>
+        <pre class="code" id="cssCode"></pre>
+        <button class="btn btn-sm" id="copyCss">Copiar CSS</button>
+      </div>
+
+      <div class="panel card" id="p-back">
+        <h3>Simulador de API REST</h3>
+        <p>El backend responde a las peticiones del navegador. Elige un método HTTP y un recurso, envía la petición y observa el código de estado y la respuesta JSON, igual que ocurre en un servidor real.</p>
+        <div class="row">
+          <select id="apiMethod"><option>GET</option><option>POST</option><option>DELETE</option></select>
+          <select id="apiRoute"><option value="/libros">/libros</option><option value="/libros/3">/libros/3</option><option value="/usuarios">/usuarios</option><option value="/ruta-inexistente">/ruta-inexistente</option></select>
+          <button class="btn btn-sm" id="apiSend">Enviar petición</button>
+        </div>
+        <div class="console"><div id="apiStatus" class="status">Esperando petición...</div><pre id="apiOut">{ }</pre></div>
+      </div>
+
+      <div class="panel card" id="p-data">
+        <h3>Consulta de datos con filtros</h3>
+        <p>La ingeniería de datos transforma datos crudos en información útil. Filtra la tabla de ventas, ordénala y observa la consulta SQL equivalente y la agregación calculada.</p>
+        <div class="row">
+          <select id="dRegion"><option value="">Todas las regiones</option><option>Norte</option><option>Sur</option><option>Centro</option></select>
+          <select id="dOrder"><option value="id">Ordenar por id</option><option value="ventas">Ordenar por ventas</option></select>
+          <select id="dMin"><option value="0">Ventas mínimas: 0</option><option value="200">Ventas mínimas: 200</option><option value="400">Ventas mínimas: 400</option></select>
+        </div>
+        <pre class="code" id="sqlCode"></pre>
+        <div class="table-wrap"><table><thead><tr><th>Id</th><th>Producto</th><th>Región</th><th>Ventas</th></tr></thead><tbody id="dBody"></tbody></table></div>
+        <p class="note" id="dSummary"></p>
+      </div>
+
+      <div class="panel card" id="p-mkt">
+        <h3>Calculadora de embudo de ventas</h3>
+        <p>En marketing digital cada etapa pierde parte del público. Ajusta los valores y mira cuántas visitas se convierten en clientes y cuánto ingreso se genera.</p>
+        <div class="split">
+          <div class="controls">
+            <label>Visitas mensuales: <b id="vVis">5000</b><input type="range" id="mVis" min="500" max="50000" step="500" value="5000"></label>
+            <label>Visitas que dejan sus datos: <b id="vLead">8</b>%<input type="range" id="mLead" min="1" max="30" value="8"></label>
+            <label>Contactos que compran: <b id="vBuy">12</b>%<input type="range" id="mBuy" min="1" max="40" value="12"></label>
+            <label>Precio promedio: <b id="vPrice">25</b> USD<input type="range" id="mPrice" min="5" max="200" step="5" value="25"></label>
+          </div>
+          <div class="funnel">
+            <div class="fn f1" id="fn1"></div><div class="fn f2" id="fn2"></div><div class="fn f3" id="fn3"></div><div class="fn f4" id="fn4"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="novela">
+      <div class="head reveal">
+        <span class="chip">Ficción política</span>
+        <h2>Nueva Nación VI: Crónica de un gobierno improbable</h2>
+        <p>Gira la portada para leer la contraportada. Luego decide qué principio fundaría tu propia nación.</p>
+      </div>
+      <div class="novel reveal">
+        <button class="flip" id="flip" aria-label="Girar el libro">
+          <span class="flip-in"><img src="img/nn-portada.jpg" alt="Portada de Nueva Nación VI" class="face"><img src="img/nn-contraportada.png" alt="Contraportada de Nueva Nación VI" class="face back"></span>
+          <em id="flipHint">Toca para ver la contraportada</em>
+        </button>
+        <div class="novel-text">
+          <p>Una nueva tierra ha nacido en el Pacífico, lejos del ruido del mundo, pero destinada a enfrentarlo. Einar Hans, un joven huérfano criado entre libros y el frío noruego, descubre una isla surgida en aguas internacionales y decide fundar una nación construida desde cero, con ética, tecnología y justicia real.</p>
+          <p>Pero ningún paraíso nace sin enemigos. Es una novela de ficción política con tintes filosóficos y distópicos que entrelaza geopolítica, drama moral y sueños de futuro.</p>
+          <h4>Si fundaras una nación, ¿qué pondrías primero?</h4>
+          <div class="chips" id="principles"></div>
+          <div class="reflection" id="reflection">Elige un principio para ver una reflexión.</div>
+          <div class="cta"><a class="btn" href="#catalogo" data-open="nueva-nacion">Ver formatos y precios</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="comprar">
+      <div class="head reveal"><span class="chip">Cómo comprar</span><h2>Tres pasos sencillos</h2><p>Elige la plataforma que prefieras. Todos los enlaces son oficiales y se abren en una pestaña nueva.</p></div>
+      <div class="how">
+        <div class="card reveal"><b>1</b><h4>Elige tu libro</h4><p>Explora el catálogo y abre la ficha para conocer el contenido y lo que aprenderás.</p></div>
+        <div class="card reveal"><b>2</b><h4>Selecciona la plataforma</h4><p>Amazon ofrece formato Kindle y, en la novela, tapa blanda y dura. Hotmart entrega el material de forma digital.</p></div>
+        <div class="card reveal"><b>3</b><h4>Empieza a leer</h4><p>Recibe tu libro y avanza a tu ritmo. Sigue la cuenta de Instagram para conocer nuevas publicaciones.</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="head reveal"><span class="chip">Preguntas frecuentes</span><h2>Resolvemos tus dudas</h2></div>
+      <div class="faq reveal" id="faqList">
+        <details><summary>Dónde puedo comprar los libros?</summary><p>Los cinco manuales están disponibles en Amazon y en Hotmart. Nueva Nación VI está en Amazon en formato Kindle, tapa blanda y tapa dura, y también en Hotmart.</p></details>
+        <details><summary>A quién están dirigidos los manuales?</summary><p>A estudiantes, autodidactas y profesionales que quieren una visión integral y ordenada de ingeniería de software, frontend, backend, datos y marketing digital estratégico.</p></details>
+        <details><summary>Necesito experiencia previa?</summary><p>Los manuales están pensados para avanzar de forma progresiva, de modo que puedas empezar con bases claras y llegar a prácticas profesionales.</p></details>
+        <details><summary>De qué trata Nueva Nación VI?</summary><p>Es una novela de ficción política con tintes filosóficos y distópicos sobre la fundación de una nación en una isla surgida en aguas internacionales.</p></details>
+        <details><summary>Cómo me mantengo al tanto de novedades?</summary><p>Sigue la cuenta de Instagram @libros_tec o escanea el código QR que aparece más abajo.</p></details>
+      </div>
+    </section>
+
+    <section class="section alt" id="instagram">
+      <div class="insta reveal">
+        <div><span class="chip">Comunidad</span><h2>Síguenos en Instagram</h2><p>Publicaciones, avances de nuevos libros y contenido para quienes aprenden tecnología. Escanea el código o entra directamente al perfil.</p>
+          <div class="cta"><a class="btn" href="https://www.instagram.com/libros_tec?utm_source=qr&knvt=MWJrcWlscndvYXQ4Zg==" target="_blank" rel="noopener">Abrir perfil</a>
+          <a class="btn btn-ghost" href="https://www.instagram.com/libros_tec?cnvx=MWJrcWlscndvYXQ4Zg==" target="_blank" rel="noopener">Enlace alterno</a></div></div>
+        <img src="img/qr-instagram.jpeg" alt="Código QR de la cuenta de Instagram libros_tec" class="qr">
+      </div>
+    </section>
+
+    <section class="section author" id="autor">
+      <div class="author-box reveal">
+        <h2>Sobre el autor</h2>
+        <p><b>Andrés Felipe Osorio Quintero</b> es ingeniero de software, docente en áreas de ingeniería de software y tecnología, creador del proyecto SodevWeb y desarrollador de diversos cursos y contenidos educativos relacionados con tecnología e ingeniería.</p>
+        <div class="cta">
+          <a class="btn btn-sm" href="https://andresfelipeoq.github.io/sodevweb/" target="_blank" rel="noopener">SODEVWEB: Proyecto de ingeniería y tecnología</a>
+          <a class="btn btn-sm btn-ghost" href="https://andresfelipeoq.github.io/Portafolio-de-Cursos/" target="_blank" rel="noopener">Portafolio de cursos</a>
+        </div>
+        <p>Como autor, está interesado en el análisis crítico del poder, la organización del Estado y los escenarios políticos improbables que surgen en contextos de crisis institucional.</p>
+        <p>Su obra explora las tensiones entre gobernabilidad, ideología y realidad social, combinando reflexión política con una mirada técnica y estructural sobre cómo se construyen, y se desmoronan, las naciones.</p>
+        <p>En Nueva Nación VI: Crónica de un gobierno improbable, continúa una serie que invita al lector a cuestionar los modelos tradicionales de gobierno y pensar alternativas desde la lógica, la historia y la experiencia contemporánea.</p>
+        <p>Paralelamente, ha desarrollado proyectos editoriales y educativos enfocados en tecnología, ingeniería de software y formación académica, los cuales serán publicados progresivamente, consolidando una línea de contenido que integra pensamiento técnico, análisis crítico, educación y visión estratégica.</p>
+        <p>Escribe y desarrolla contenidos para lectores y estudiantes que no se conforman con respuestas simples y creen que el pensamiento crítico, el conocimiento técnico y la educación siguen siendo herramientas esenciales para entender el presente y proyectar el futuro.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Libros Tec. Todos los derechos reservados.</span>
+    <a href="#inicio">Volver al inicio</a>
+  </footer>
+
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+      <button class="close" id="mClose" aria-label="Cerrar">&times;</button>
+      <img id="mImg" alt="">
+      <div class="m-body">
+        <span class="chip" id="mTag"></span>
+        <h3 id="mTitle"></h3>
+        <p id="mDesc"></p>
+        <h5>Qué encontrarás</h5>
+        <ul id="mList"></ul>
+        <h5>Comprar</h5>
+        <div class="buy" id="mBuy"></div>
+      </div>
+    </div>
+  </div>
+
+  <button class="totop" id="toTop" aria-label="Volver arriba">&#8593;</button>
+  <script src="script.js"></script>
+</body>
+</html>
